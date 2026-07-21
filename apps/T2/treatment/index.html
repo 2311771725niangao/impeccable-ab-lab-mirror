@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Signal Yard 供应链异常运营控制台" />
+    <title>Signal Yard · 运营控制台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#workspace" aria-label="Signal Yard 首页">
+          <span class="brand-mark" aria-hidden="true">SY</span>
+          <span>Signal Yard<small>运营控制台</small></span>
+        </a>
+        <nav class="nav-list" aria-label="工作区">
+          <a class="nav-link is-current" href="#workspace" aria-current="page"><span aria-hidden="true">◫</span>异常总览</a>
+          <a class="nav-link" href="#orders"><span aria-hidden="true">⌁</span>订单追踪</a>
+          <a class="nav-link" href="#queue"><span aria-hidden="true">◆</span>风险队列 <b id="navCritical">7</b></a>
+          <a class="nav-link" href="#reports"><span aria-hidden="true">▤</span>运行报告</a>
+        </nav>
+        <div class="sidebar-footer">
+          <p>值班交接</p>
+          <strong>09:30 · 数据已同步</strong>
+          <button class="quiet-button" type="button" id="helpButton">快捷键 <kbd>?</kbd></button>
+        </div>
+      </aside>
+
+      <main id="workspace" class="workspace" tabindex="-1">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">供应链异常</p>
+            <h1>把风险留在视线里</h1>
+            <p class="subhead">07 月 21 日，周二 · 09:30 更新</p>
+          </div>
+          <div class="operator">
+            <span class="presence" aria-hidden="true"></span>
+            <span><strong>周晴</strong><small>华东值班</small></span>
+            <button class="avatar" type="button" aria-label="打开个人菜单">周</button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="全局状态概览">
+          <article class="metric metric-main"><span>待处理异常</span><strong id="activeMetric">184</strong><small>较昨日 <b>−12</b></small></article>
+          <article class="metric"><span>严重风险</span><strong id="criticalMetric">7</strong><small class="danger-text">需优先介入</small></article>
+          <article class="metric"><span>延误订单</span><strong>23</strong><small>6 条超过 4 小时</small></article>
+          <article class="metric"><span>今日已解决</span><strong>41</strong><small class="success-text">完成率 82%</small></article>
+        </section>
+
+        <section class="controls-panel" aria-label="筛选与演示状态">
+          <div class="filter-group">
+            <label>地区
+              <select id="regionFilter">
+                <option value="全部">全部地区</option>
+                <option value="华东">华东</option><option value="华南">华南</option><option value="华北">华北</option><option value="华中">华中</option><option value="西南">西南</option>
+              </select>
+            </label>
+            <label>严重度
+              <select id="severityFilter">
+                <option value="全部">全部级别</option>
+                <option value="严重">严重</option><option value="中等">中等</option><option value="轻微">轻微</option>
+              </select>
+            </label>
+            <label>时间范围
+              <select id="timeFilter"><option>近 24 小时</option><option>近 7 天</option><option>本月</option></select>
+            </label>
+            <label class="search-field"><span class="visually-hidden">搜索异常、订单或路线</span><input id="searchInput" type="search" placeholder="搜索异常、订单或路线" /></label>
+          </div>
+          <div class="state-demo" role="group" aria-label="演示状态">
+            <span>演示</span>
+            <button class="state-button is-active" data-state="populated" type="button">数据</button>
+            <button class="state-button" data-state="loading" type="button">加载</button>
+            <button class="state-button" data-state="empty" type="button">空</button>
+            <button class="state-button" data-state="error" type="button">错误</button>
+            <button class="state-button" data-state="permission" type="button">权限</button>
+          </div>
+        </section>
+
+        <section id="queue" class="content-section" aria-labelledby="queueHeading">
+          <div class="section-heading"><div><p class="eyebrow">优先处置</p><h2 id="queueHeading">风险队列 <span id="queueCount">8</span></h2></div><p id="queueNote" aria-live="polite">按风险等级与预计延误排序</p></div>
+          <div id="statePanel" class="state-panel" hidden aria-live="polite"></div>
+          <div id="queueList" class="queue-list"></div>
+        </section>
+
+        <section id="orders" class="orders-section" aria-labelledby="ordersHeading">
+          <div class="section-heading table-heading"><div><p class="eyebrow">可操作清单</p><h2 id="ordersHeading">订单异常</h2></div><div class="batch-area"><span id="selectedCount" aria-live="polite">未选择</span><button id="batchResolve" class="secondary-button" type="button" disabled>标记已处理</button></div></div>
+          <div class="table-wrap" tabindex="0" aria-label="订单异常表格，可横向滚动">
+            <table>
+              <thead><tr><th scope="col"><input id="selectAll" type="checkbox" aria-label="选择当前全部异常" /></th><th scope="col">异常</th><th scope="col">订单 / 路线</th><th scope="col">原因</th><th scope="col">预计影响</th><th scope="col">负责人</th><th scope="col">状态</th><th scope="col"><span class="visually-hidden">操作</span></th></tr></thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside id="detailDrawer" class="detail-drawer" aria-labelledby="drawerTitle" aria-hidden="true" role="dialog" inert>
+      <div class="drawer-header"><p class="eyebrow">异常详情</p><button id="closeDrawer" class="icon-button" type="button" aria-label="关闭详情抽屉">×</button></div>
+      <div id="drawerContent"></div>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="shortcutDialog"><div class="dialog-content"><button id="closeHelp" class="icon-button dialog-close" type="button" aria-label="关闭快捷键说明">×</button><p class="eyebrow">键盘导航</p><h2>在不中断节奏时操作</h2><dl><div><dt><kbd>/</kbd></dt><dd>聚焦搜索</dd></div><div><dt><kbd>Esc</kbd></dt><dd>关闭详情</dd></div><div><dt><kbd>?</kbd></dt><dd>打开此说明</dd></div><div><dt><kbd>Tab</kbd></dt><dd>在筛选、清单和操作之间移动</dd></div></dl></div></dialog>
+    <script src="script.js"></script>
+  </body>
+</html>

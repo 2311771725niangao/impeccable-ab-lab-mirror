@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal Yard · 运营控制台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">跳到主内容</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#workspace" aria-label="Signal Yard 首页"><span class="brand-mark" aria-hidden="true">SY</span><span>Signal Yard</span></a>
+        <div class="topbar-actions">
+          <span class="sync-status"><span class="status-dot" aria-hidden="true"></span>数据已同步 <time datetime="2026-07-21T09:30:00+08:00">09:30</time></span>
+          <button class="icon-button" type="button" aria-label="查看通知">⌁<span class="notification-dot" aria-hidden="true"></span></button>
+          <button class="avatar" type="button" aria-label="打开周晴的账户菜单">周晴</button>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="主导航">
+        <p class="workspace-label">运营空间</p>
+        <nav>
+          <a href="#overview" class="nav-link active" aria-current="page"><span aria-hidden="true">▦</span>控制台</a>
+          <a href="#orders" class="nav-link"><span aria-hidden="true">□</span>订单追踪</a>
+          <a href="#queue" class="nav-link"><span aria-hidden="true">△</span>风险队列 <b id="navCritical">7</b></a>
+          <a href="#" class="nav-link"><span aria-hidden="true">⌘</span>承运网络</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="help-link" type="button">？帮助中心</button>
+          <p>华东运营组<br><small>生产环境</small></p>
+        </div>
+      </aside>
+
+      <main id="workspace" tabindex="-1">
+        <section class="page-heading" id="overview" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">供应链异常</p>
+            <h1 id="page-title">早上好，周晴</h1>
+            <p class="subtle">这里是需要你处理的运输风险。</p>
+          </div>
+          <div class="heading-actions">
+            <label class="state-demo">演示状态
+              <select id="viewState" aria-label="切换界面演示状态">
+                <option value="populated">有数据</option>
+                <option value="loading">加载中</option>
+                <option value="empty">空状态</option>
+                <option value="error">请求失败</option>
+                <option value="permission">无权限</option>
+              </select>
+            </label>
+            <button class="secondary-button" id="refreshButton" type="button">↻ 刷新数据</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="关键指标">
+          <article class="metric-card"><span class="metric-label">活跃异常</span><strong id="metricActive">184</strong><small>较昨日 <b class="down">↓ 12%</b></small></article>
+          <article class="metric-card attention"><span class="metric-label">严重风险</span><strong id="metricCritical">7</strong><small>需要优先处置</small></article>
+          <article class="metric-card"><span class="metric-label">预计延误</span><strong>23</strong><small>影响 1,428 件商品</small></article>
+          <article class="metric-card"><span class="metric-label">今日已解决</span><strong>41</strong><small><b class="up">↑ 8</b> 较昨日同期</small></article>
+        </section>
+
+        <section class="content-grid" aria-label="风险工作区">
+          <article class="queue-card" id="queue" aria-labelledby="queue-title">
+            <div class="section-header">
+              <div><p class="eyebrow">优先处理</p><h2 id="queue-title">风险队列 <span id="queueCount">8</span></h2></div>
+              <button class="text-button" id="clearFilters" type="button">清除筛选</button>
+            </div>
+            <div class="filters" aria-label="风险队列筛选条件">
+              <label>地区<select id="regionFilter"><option value="all">全部地区</option><option>华东</option><option>华南</option><option>华北</option><option>华中</option><option>西南</option></select></label>
+              <label>严重度<select id="severityFilter"><option value="all">全部级别</option><option>严重</option><option>中等</option><option>轻微</option></select></label>
+              <label>时间范围<select id="timeFilter"><option>最近 24 小时</option><option>最近 7 天</option><option>本月</option></select></label>
+            </div>
+            <div class="toolbar">
+              <label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索订单、异常编号或路线" aria-label="搜索订单、异常编号或路线" /></label>
+              <button class="secondary-button" id="batchResolve" type="button" disabled>标记已处理</button>
+            </div>
+            <div id="stateArea" aria-live="polite">
+              <div class="table-wrap" id="orders">
+                <table>
+                  <caption class="sr-only">当前风险异常订单</caption>
+                  <thead><tr><th scope="col"><input id="selectAll" type="checkbox" aria-label="选择所有当前异常" /></th><th scope="col">异常</th><th scope="col">订单 / 路线</th><th scope="col">风险原因</th><th scope="col">预计影响</th><th scope="col">负责人</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+                  <tbody id="incidentRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+          <aside class="insight-card" aria-labelledby="insight-title">
+            <p class="eyebrow">今日焦点</p>
+            <h2 id="insight-title">华东仓配压力上升</h2>
+            <p>宁波、上海两条干线的异常占比升至 38%，建议优先协调冷链与仓储排班。</p>
+            <div class="progress-label"><span>已分配异常</span><b>68%</b></div>
+            <div class="progress" aria-label="已分配异常 68%"><span></span></div>
+            <dl><div><dt>最高延误</dt><dd>11h</dd></div><div><dt>待分配</dt><dd>2</dd></div></dl>
+            <button class="text-button" type="button" id="focusEast">聚焦华东严重风险 →</button>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="detailDrawer" aria-labelledby="drawerTitle" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="drawer-header"><div><p class="eyebrow">异常详情</p><h2 id="drawerTitle">—</h2></div><button class="icon-button close-drawer" type="button" aria-label="关闭详情">×</button></div>
+      <div id="drawerContent"></div>
+      <div class="drawer-actions"><button class="secondary-button close-drawer" type="button">暂不处理</button><button class="primary-button" id="resolveDetail" type="button">标记已处理</button></div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

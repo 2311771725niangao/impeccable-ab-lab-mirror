@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive Flow · 研究资料库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#list" data-nav="list" aria-label="Archive Flow，返回资料列表">
+        <span class="brand-mark" aria-hidden="true">AF</span>
+        <span>Archive Flow</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link is-active" type="button" data-nav="list" aria-current="page">资料库</button>
+        <button class="nav-link" type="button" data-nav="settings">偏好设置</button>
+      </nav>
+      <button class="header-saved" type="button" data-nav="list" aria-label="返回资料库并查看当前收藏数量"><span aria-hidden="true">★</span><span id="saved-count">0</span> 已收藏</button>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="page page-list is-visible" id="page-list" aria-labelledby="library-title">
+        <div class="library-intro">
+          <p class="eyebrow">个人研究档案</p>
+          <div class="intro-row"><div><h1 id="library-title">把散落的线索，整理成可回看的知识。</h1><p>为长期阅读、标注与写作保留一处安静的工作台。</p></div><span class="record-count" id="record-count">6 篇资料</span></div>
+        </div>
+        <div class="library-tools" aria-label="资料筛选工具">
+          <label class="search-field"><span class="sr-only">搜索资料</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="搜索标题、作者或关键词" autocomplete="off"></label>
+          <label class="sort-field"><span>排序</span><select id="sort-select"><option value="recent">最近加入</option><option value="title">标题 A–Z</option><option value="progress">阅读进度</option></select></label>
+        </div>
+        <div class="tag-row" id="tag-row" aria-label="按标签筛选"></div>
+        <div class="result-note" id="result-note" aria-live="polite"></div>
+        <div class="article-grid" id="article-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h2>没有找到相符资料</h2><p>换一个关键词，或清除标签筛选后再试。</p><button type="button" class="text-button" id="clear-filters">清除筛选</button></div>
+      </section>
+
+      <section class="page page-detail" id="page-detail" aria-labelledby="detail-title" hidden>
+        <div class="detail-topbar"><button class="back-button" type="button" data-nav="list">← 返回资料库</button><button class="save-detail" type="button" id="detail-favorite"></button></div>
+        <div class="detail-layout">
+          <aside class="detail-sidebar" aria-label="文章目录"><p class="sidebar-label">本文目录</p><nav id="toc-list"></nav><div class="progress-card"><div><span>阅读进度</span><strong id="progress-value">0%</strong></div><div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div><label class="sr-only" for="progress-input">设置阅读进度</label><input id="progress-input" type="range" min="0" max="100" step="10" value="0"></div></aside>
+          <article class="reading-pane"><p class="eyebrow" id="detail-meta"></p><h1 id="detail-title"></h1><p class="deck" id="detail-summary"></p><div class="author-line" id="detail-author"></div><hr><div id="detail-body"></div><footer class="citation-box"><div><p class="sidebar-label">引用此资料</p><p id="citation-text"></p></div><button class="copy-button" type="button" id="copy-citation">复制引用</button><span class="copy-status" id="copy-status" aria-live="polite"></span></footer></article>
+        </div>
+      </section>
+
+      <section class="page page-settings" id="page-settings" aria-labelledby="settings-title" hidden>
+        <div class="settings-heading"><p class="eyebrow">工作空间</p><h1 id="settings-title">偏好设置</h1><p>这些设置立即应用于当前阅读会话。</p></div>
+        <form class="settings-list" id="settings-form">
+          <fieldset><legend>界面主题</legend><p>选择最适合当前环境的阅读底色。</p><div class="choice-group"><label><input type="radio" name="theme" value="paper" checked><span class="theme-choice paper-swatch"></span>纸白</label><label><input type="radio" name="theme" value="night"><span class="theme-choice night-swatch"></span>夜读</label></div></fieldset>
+          <fieldset><legend>正文字号</legend><p>调整文章正文的阅读尺度。</p><div class="range-choice"><input id="font-size-input" type="range" min="15" max="21" value="17"><output id="font-size-output" for="font-size-input">17 px</output></div></fieldset>
+          <fieldset><legend>资料密度</legend><p>影响资料库卡片和列表的空间节奏。</p><div class="choice-group"><label><input type="radio" name="density" value="comfortable" checked>舒适</label><label><input type="radio" name="density" value="compact">紧凑</label></div></fieldset>
+          <fieldset class="switch-row"><div><p class="setting-legend">减少动效</p><p>尽量消除页面过渡和状态动画。</p></div><label class="switch"><input id="motion-input" type="checkbox"><span aria-hidden="true"></span><em class="sr-only">减少动效</em></label></fieldset>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

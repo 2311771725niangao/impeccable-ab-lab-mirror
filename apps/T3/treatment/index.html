@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline 月度报告</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#report">跳至报告内容</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#report" aria-label="Ledgerline 月度报告首页">Ledgerline</a>
+      <div class="report-controls">
+        <label class="month-picker" for="month">
+          <span>报告月份</span>
+          <select id="month" aria-label="选择报告月份">
+            <option>2026 年 6 月</option>
+            <option>2026 年 5 月</option>
+          </select>
+        </label>
+        <button class="button button--primary" id="export" type="button">导出报告</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="report" class="report-shell" tabindex="-1">
+    <section class="report-heading" aria-labelledby="report-title">
+      <div>
+        <p class="section-label">本月概览</p>
+        <h1 id="report-title">月度财务报告</h1>
+      </div>
+      <p class="report-heading__hint">重点关注可用现金、待收款与异常支出。</p>
+    </section>
+
+    <section class="metrics" aria-label="关键指标">
+      <article class="metric metric--cash">
+        <p>可用现金</p>
+        <strong>¥842,600</strong>
+      </article>
+      <article class="metric">
+        <p>本月净流入</p>
+        <strong class="metric__positive">+¥126,400</strong>
+      </article>
+      <article class="metric">
+        <p>待收款</p>
+        <strong>¥218,900</strong>
+      </article>
+    </section>
+
+    <section class="report-section trend-section" aria-labelledby="trend-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">现金位置</p>
+          <h2 id="trend-title">现金流趋势</h2>
+        </div>
+      </div>
+      <figure class="trend-figure">
+        <div class="chart" role="img" aria-label="现金流趋势柱状图。六个柱从左到右的相对高度依次为 42%、65%、51%、78%、70%、88%。柱越高表示相对现金流越高。">
+          <i style="height:42%"></i>
+          <i style="height:65%"></i>
+          <i style="height:51%"></i>
+          <i style="height:78%"></i>
+          <i style="height:70%"></i>
+          <i style="height:88%"></i>
+        </div>
+        <figcaption>柱高表示相对现金流</figcaption>
+      </figure>
+    </section>
+
+    <section class="report-section receivables-section" aria-labelledby="receivables-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">收款节奏</p>
+          <h2 id="receivables-title">应收账款</h2>
+        </div>
+      </div>
+      <p class="table-scroll-hint" id="table-scroll-hint">左右滑动查看全部列</p>
+      <div class="table-wrap" tabindex="0" aria-label="应收账款表格，可横向滚动；使用左右方向键查看" aria-describedby="table-scroll-hint">
+        <table>
+          <thead>
+            <tr><th scope="col">客户</th><th scope="col">金额</th><th scope="col">到期</th><th scope="col">状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>北岸建筑</td><td>¥86,000</td><td>07-23</td><td><span class="status status--warning">即将到期</span></td></tr>
+            <tr><td>白塔研究所</td><td>¥72,900</td><td>07-17</td><td><span class="status status--overdue">已逾期</span></td></tr>
+            <tr><td>山行工作室</td><td>¥60,000</td><td>08-02</td><td><span class="status status--normal">正常</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="report-section alerts-section" aria-labelledby="alerts-title">
+      <div class="section-heading alerts-heading">
+        <div>
+          <p class="section-label">需要处理</p>
+          <h2 id="alerts-title">异常支出</h2>
+        </div>
+        <label class="switch" for="alerts">
+          <input id="alerts" type="checkbox" checked>
+          <span class="switch__track" aria-hidden="true"></span>
+          <span>开启异常提醒</span>
+        </label>
+      </div>
+      <ul class="exceptions">
+        <li><span class="exception__marker" aria-hidden="true"></span><span>云服务费用较均值高 38% — ¥18,420</span></li>
+        <li><span class="exception__marker" aria-hidden="true"></span><span>差旅费用连续三周上升 — ¥12,680</span></li>
+        <li><span class="exception__marker" aria-hidden="true"></span><span>重复订阅待确认 — ¥2,980</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>

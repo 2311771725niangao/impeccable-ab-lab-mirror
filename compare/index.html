@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Impeccable 对照暗房</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#task-summary">跳至当前任务摘要</a>
+    <main class="lab-shell" aria-labelledby="lab-title">
+      <header class="masthead">
+        <div class="masthead__identity">
+          <p class="eyebrow">AB / FRONTEND EVALUATION</p>
+          <h1 id="lab-title">对照暗房 <span>01</span></h1>
+          <p class="masthead__note">固定身份 · 左侧为未加载 Skill 的基线，右侧为已加载 Impeccable Skill 的处理组。</p>
+        </div>
+        <div class="experiment-state" aria-label="实验状态">
+          <span class="experiment-state__lamp" aria-hidden="true"></span>
+          <span>6 组已封存样本</span>
+          <span class="experiment-state__rule" aria-hidden="true"></span>
+          <span>对照阅读模式</span>
+        </div>
+      </header>
+
+      <section class="control-deck" aria-label="对比控制台">
+        <div class="task-navigation">
+          <p class="control-label">样本任务</p>
+          <div id="task-tabs" class="task-tabs" role="tablist" aria-label="选择任务">
+            <button id="tab-T1" role="tab" aria-selected="true" aria-controls="task-summary" data-task="T1"><b>T1</b><span>Morrow</span></button>
+            <button id="tab-T2" role="tab" aria-selected="false" aria-controls="task-summary" data-task="T2"><b>T2</b><span>Signal</span></button>
+            <button id="tab-T3" role="tab" aria-selected="false" aria-controls="task-summary" data-task="T3"><b>T3</b><span>Ledger</span></button>
+            <button id="tab-T4" role="tab" aria-selected="false" aria-controls="task-summary" data-task="T4"><b>T4</b><span>Atlas</span></button>
+            <button id="tab-T5" role="tab" aria-selected="false" aria-controls="task-summary" data-task="T5"><b>T5</b><span>Pulse</span></button>
+            <button id="tab-T6" role="tab" aria-selected="false" aria-controls="task-summary" data-task="T6"><b>T6</b><span>Archive</span></button>
+          </div>
+        </div>
+
+        <div class="tool-cluster" aria-label="预览控制">
+          <div class="segmented-control" aria-label="视口选择">
+            <button id="viewport-desktop" type="button" aria-pressed="true">桌面 <span>1440</span></button>
+            <button id="viewport-mobile" type="button" aria-pressed="false">移动 <span>390</span></button>
+          </div>
+          <div class="segmented-control zoom-control" aria-label="预览缩放">
+            <button id="zoom-overview" type="button" aria-pressed="true">总览</button>
+            <button id="zoom-detail" type="button" aria-pressed="false">细节 <span>100%</span></button>
+          </div>
+          <output id="zoom-value" class="zoom-value" aria-live="polite">总览</output>
+          <label class="sync-control" for="sync-toggle">
+            <input id="sync-toggle" type="checkbox" checked>
+            <span class="sync-control__switch" aria-hidden="true"></span>
+            <span>同步滚动</span>
+          </label>
+          <button id="reload-panes" class="utility-button" type="button">重载两侧</button>
+        </div>
+      </section>
+
+      <section id="task-summary" class="task-summary" role="tabpanel" aria-labelledby="tab-T1" aria-live="polite" tabindex="-1">
+        <div class="task-summary__label"><span id="summary-task">T1</span><span class="summary-slit" aria-hidden="true"></span>当前任务</div>
+        <h2 id="task-title">Morrow Index 品牌发布页</h2>
+        <p id="task-description">品牌发布页的双条件实现对照。</p>
+        <div class="task-score" aria-label="本任务评分，100 分制">
+          <div class="score-raw score-raw--a"><span>A 基线</span><strong id="task-score-a">80.33</strong></div>
+          <div class="score-raw score-raw--b"><span>B 处理</span><strong id="task-score-b">88.33</strong></div>
+          <div class="score-delta">
+            <span>B − A · 100 分制</span>
+            <strong id="task-delta">+8.00</strong>
+            <small id="task-verdict">明显提升</small>
+          </div>
+        </div>
+      </section>
+
+      <nav class="mobile-condition-nav" aria-label="快速跳转到条件">
+        <button type="button" data-jump-pane="baseline"><span>A</span>未加载 Skill</button>
+        <button type="button" data-jump-pane="treatment"><span>B</span>Impeccable</button>
+      </nav>
+
+      <section class="comparison-grid" aria-label="左右对比预览">
+        <article id="pane-baseline" class="preview-pane preview-pane--baseline" data-pane="baseline" aria-labelledby="baseline-heading">
+          <header class="pane-header">
+            <div>
+              <p class="pane-kicker">CONDITION / A</p>
+              <h2 id="baseline-heading">未加载 Skill <span>Baseline</span></h2>
+            </div>
+            <div class="pane-actions">
+              <span id="baseline-status" class="load-status" role="status" aria-live="polite">准备加载</span>
+              <a id="baseline-open" class="open-link" href="../apps/T1/baseline/" target="_blank" rel="noopener">单独打开<span aria-hidden="true">↗</span></a>
+            </div>
+          </header>
+          <div class="viewport-readout"><span id="baseline-viewport">1440 × 900</span><span>源页可交互</span></div>
+          <div class="frame-stage">
+            <div class="frame-canvas">
+              <iframe id="baseline-frame" title="T1 未加载 Skill 的 Baseline 版本" src="../apps/T1/baseline/" loading="eager"></iframe>
+            </div>
+            <div class="frame-overlay" hidden role="alert">
+              <strong>基线预览未能载入</strong>
+              <span class="frame-error-detail">检查相对路径或在本地静态服务器中打开此控制台。</span>
+              <button class="retry-pane" type="button" data-pane="baseline">重新载入</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="comparison-axis" aria-hidden="true"><span>VS</span></div>
+
+        <article id="pane-treatment" class="preview-pane preview-pane--treatment" data-pane="treatment" aria-labelledby="treatment-heading">
+          <header class="pane-header">
+            <div>
+              <p class="pane-kicker">CONDITION / B</p>
+              <h2 id="treatment-heading">已加载 Impeccable <span>Treatment</span></h2>
+            </div>
+            <div class="pane-actions">
+              <span id="treatment-status" class="load-status" role="status" aria-live="polite">准备加载</span>
+              <a id="treatment-open" class="open-link" href="../apps/T1/treatment/" target="_blank" rel="noopener">单独打开<span aria-hidden="true">↗</span></a>
+            </div>
+          </header>
+          <div class="viewport-readout"><span id="treatment-viewport">1440 × 900</span><span>源页可交互</span></div>
+          <div class="frame-stage">
+            <div class="frame-canvas">
+              <iframe id="treatment-frame" title="T1 已加载 Impeccable Skill 的 Treatment 版本" src="../apps/T1/treatment/" loading="eager"></iframe>
+            </div>
+            <div class="frame-overlay" hidden role="alert">
+              <strong>处理组预览未能载入</strong>
+              <span class="frame-error-detail">检查相对路径或在本地静态服务器中打开此控制台。</span>
+              <button class="retry-pane" type="button" data-pane="treatment">重新载入</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="lab-footer">
+        <span>比例同步：以各页最大可滚动距离归一化</span>
+        <span>HASH：任务 / 视口</span>
+        <span>本地静态资产 · 无外部请求</span>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

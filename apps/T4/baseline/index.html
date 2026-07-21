@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlas 三步结账演示">
+    <title>Atlas · 安全结账</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#checkout" aria-label="Atlas 首页">ATLAS<span>°</span></a>
+      <div class="secure-note"><span aria-hidden="true">⌁</span> <span data-i18n="secure">安全结账</span></div>
+    </header>
+
+    <main id="checkout" class="shell">
+      <section class="checkout" aria-labelledby="page-title">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">你的订单</p>
+            <h1 id="page-title" data-i18n="title">把日常送到家</h1>
+          </div>
+          <button class="text-button" type="button" id="languageToggle" aria-pressed="false">DE</button>
+        </div>
+
+        <div class="stress-tools" aria-label="显示压力状态">
+          <button type="button" class="stress-button" id="typeToggle" aria-pressed="false"><span aria-hidden="true">A</span><span class="large-a" aria-hidden="true">A</span> <span data-i18n="typeScale">200% 字号</span></button>
+          <p id="stressHint" class="sr-only">可切换语言与两倍字号，检查长文案显示。</p>
+        </div>
+
+        <ol class="steps" aria-label="结账步骤">
+          <li class="step active" data-step-indicator="1"><span>1</span><strong data-i18n="stepAddress">地址</strong></li>
+          <li class="step" data-step-indicator="2"><span>2</span><strong data-i18n="stepDelivery">配送</strong></li>
+          <li class="step" data-step-indicator="3"><span>3</span><strong data-i18n="stepPayment">付款</strong></li>
+        </ol>
+
+        <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden>
+          <strong data-i18n="errorTitle">请补全以下信息</strong>
+          <ul id="errorList"></ul>
+        </div>
+
+        <form id="checkoutForm" novalidate>
+          <section class="panel flow-step" data-step="1" aria-labelledby="address-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker" data-i18n="step01">01 / 配送地址</p>
+                <h2 id="address-heading" data-i18n="addressTitle">送到哪里？</h2>
+              </div>
+              <span class="required-note" data-i18n="required">* 必填</span>
+            </div>
+            <div class="saved-address" id="savedAddress" hidden>
+              <div><span class="saved-mark" aria-hidden="true">✓</span><strong data-i18n="savedTitle">地址已保存</strong><p id="savedAddressText"></p></div>
+              <button type="button" class="text-button" id="editAddress" data-i18n="edit">编辑</button>
+            </div>
+            <div id="addressFields" class="fields">
+              <label><span data-i18n="name">姓名</span><input id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error"><small id="fullName-error" class="field-error"></small></label>
+              <label><span data-i18n="phone">手机号</span><input id="phone" name="phone" inputmode="tel" autocomplete="tel" required aria-describedby="phone-error"><small id="phone-error" class="field-error"></small></label>
+              <label class="wide"><span data-i18n="street">街道与门牌号</span><input id="street" name="street" autocomplete="street-address" required aria-describedby="street-error"><small id="street-error" class="field-error"></small></label>
+              <label><span data-i18n="city">城市</span><input id="city" name="city" autocomplete="address-level2" required aria-describedby="city-error"><small id="city-error" class="field-error"></small></label>
+              <label><span data-i18n="postal">邮编</span><input id="postal" name="postal" inputmode="numeric" autocomplete="postal-code" required aria-describedby="postal-error"><small id="postal-error" class="field-error"></small></label>
+            </div>
+            <button class="primary-button" type="submit" data-action="save-address"><span data-i18n="continueDelivery">保存并选择配送</span><span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="panel flow-step" data-step="2" aria-labelledby="delivery-heading" hidden>
+            <button type="button" class="back-button" data-back="1"><span aria-hidden="true">←</span> <span data-i18n="backAddress">返回地址</span></button>
+            <div class="section-heading"><div><p class="section-kicker" data-i18n="step02">02 / 配送方式</p><h2 id="delivery-heading" data-i18n="deliveryTitle">何时抵达？</h2></div></div>
+            <fieldset class="delivery-options"><legend class="sr-only" data-i18n="deliveryTitle">配送方式</legend>
+              <label class="choice"><input type="radio" name="delivery" value="standard" checked><span class="radio-ui" aria-hidden="true"></span><span class="choice-copy"><strong data-i18n="standard">标准配送</strong><small data-i18n="standardDetail">明日 09:00–18:00 · 免运费</small></span><b>€0</b></label>
+              <label class="choice"><input type="radio" name="delivery" value="evening"><span class="radio-ui" aria-hidden="true"></span><span class="choice-copy"><strong data-i18n="evening">晚间配送</strong><small data-i18n="eveningDetail">今晚 18:00–21:00 · 下班后送达</small></span><b>€4.90</b></label>
+            </fieldset>
+            <div class="coupon-row"><label for="coupon" data-i18n="couponLabel">优惠码</label><div><input id="coupon" autocomplete="off" placeholder="ATLAS20"><button type="button" id="applyCoupon" data-i18n="apply">应用</button></div><p id="couponStatus" class="coupon-status" aria-live="polite"></p></div>
+            <button class="primary-button" type="button" id="continuePayment"><span data-i18n="continuePayment">继续付款</span><span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="panel flow-step" data-step="3" aria-labelledby="payment-heading" hidden>
+            <button type="button" class="back-button" data-back="2"><span aria-hidden="true">←</span> <span data-i18n="backDelivery">返回配送</span></button>
+            <div class="section-heading"><div><p class="section-kicker" data-i18n="step03">03 / 付款确认</p><h2 id="payment-heading" data-i18n="paymentTitle">最后一步</h2></div></div>
+            <div class="payment-card"><div class="card-icon" aria-hidden="true">▰</div><div><strong data-i18n="cardTitle">银行卡</strong><p data-i18n="cardDetail">以加密方式处理你的付款</p></div><span class="payment-check" aria-hidden="true">✓</span></div>
+            <label class="consent"><input type="checkbox" id="consent"><span data-i18n="consent">我同意服务条款，并授权 Atlas 处理本次付款。</span></label>
+            <p id="consentError" class="field-error" aria-live="polite"></p>
+            <div id="paymentFailure" class="payment-failure" role="alert" hidden><strong data-i18n="paymentFailed">付款未完成</strong><p data-i18n="paymentFailedDetail">银行暂时无法确认这笔交易。你的订单尚未创建。</p></div>
+            <button class="primary-button" type="button" id="payButton"><span data-i18n="payNow">支付 €38.42</span><span aria-hidden="true">→</span></button>
+          </section>
+        </form>
+
+        <section id="successState" class="success-state" aria-live="polite" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <p class="section-kicker" data-i18n="successKicker">订单已确认</p>
+          <h2 data-i18n="successTitle">正在向你靠近</h2>
+          <p data-i18n="successCopy">确认信已发送。晚间配送将于今天 18:00–21:00 到达。</p>
+          <div class="order-number"><span data-i18n="orderNumber">订单编号</span><strong>AT-2048-71</strong></div>
+        </section>
+      </section>
+
+      <aside class="order-summary" aria-labelledby="order-title">
+        <div class="summary-head"><p class="eyebrow" data-i18n="summaryKicker">订单摘要</p><h2 id="order-title" data-i18n="summaryTitle">今日补给</h2></div>
+        <div class="product"><div class="product-art" aria-hidden="true"><i></i><i></i><i></i></div><div><strong data-i18n="productName">Atlas 日常组合</strong><p data-i18n="productMeta">3 件基础好物</p></div><b>€42.00</b></div>
+        <dl class="totals"><div><dt data-i18n="subtotal">商品小计</dt><dd>€42.00</dd></div><div><dt data-i18n="discount">ATLAS20 折扣</dt><dd id="discountValue">−€0.00</dd></div><div><dt data-i18n="shipping">配送费</dt><dd id="shippingValue">€0.00</dd></div><div class="total"><dt data-i18n="total">总计</dt><dd id="totalValue">€42.00</dd></div></dl>
+        <p class="tax-note" data-i18n="taxNote">含适用税费。付款前可随时返回修改。</p>
+      </aside>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

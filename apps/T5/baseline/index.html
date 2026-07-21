@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pulseboard 本地文化活动发现页">
+    <title>Pulseboard · 城市活动</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#content" aria-label="跳到活动内容">PULSE<span>BOARD</span></a>
+      <p class="edition">杭州 / 第 29 周</p>
+      <p class="saved-link" aria-live="polite">
+        收藏 <span id="savedCount">0</span>
+      </p>
+    </header>
+
+    <main id="content">
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow">本地文化雷达</p>
+        <h1 id="pageTitle">把周末<br>留给新鲜事。</h1>
+        <p class="lede">从展览、声音到一次陌生人的相遇。24 个正在发生的城市现场。</p>
+      </section>
+
+      <section class="discovery" aria-labelledby="resultsTitle">
+        <div class="filter-bar" aria-label="筛选活动">
+          <div class="filter-field">
+            <label for="periodFilter">何时</label>
+            <select id="periodFilter" name="period">
+              <option value="">全部时间</option>
+              <option value="本周末">本周末</option>
+              <option value="本周">本周</option>
+              <option value="下周">下周</option>
+              <option value="本月">本月</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="typeFilter">什么</label>
+            <select id="typeFilter" name="type">
+              <option value="">全部类型</option>
+              <option value="展览">展览</option>
+              <option value="演出">演出</option>
+              <option value="工作坊">工作坊</option>
+              <option value="放映">放映</option>
+              <option value="讲座">讲座</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="areaFilter">哪里</label>
+            <select id="areaFilter" name="area">
+              <option value="">全部区域</option>
+              <option value="上城">上城</option>
+              <option value="拱墅">拱墅</option>
+              <option value="西湖">西湖</option>
+              <option value="滨江">滨江</option>
+            </select>
+          </div>
+          <button class="clear-button" id="clearFilters" type="button" disabled>清除筛选</button>
+        </div>
+
+        <div class="results-heading">
+          <p class="result-count" id="resultsTitle" aria-live="polite">发现 <strong id="resultCount">24</strong> 场活动</p>
+          <p id="resultHint">按你的节奏，去一场现场。</p>
+        </div>
+        <div class="event-grid" id="eventGrid" aria-label="活动列表"></div>
+        <section class="empty-state" id="emptyState" hidden aria-labelledby="emptyTitle">
+          <p class="eyebrow">暂时没有匹配</p>
+          <h2 id="emptyTitle">换个方向逛逛？</h2>
+          <p>试试放宽一个筛选条件，城市里还有许多正在发生的事。</p>
+          <button type="button" class="primary-button" id="emptyClear">清除所有筛选</button>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="eventDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-topline"><span id="dialogType"></span><span id="dialogPeriod"></span></div>
+      <button type="button" class="dialog-close" id="closeDialog" aria-label="关闭详情">×</button>
+      <p class="dialog-index" id="dialogIndex"></p>
+      <h2 id="dialogTitle"></h2>
+      <dl class="event-details">
+        <div><dt>时间</dt><dd id="dialogDate"></dd></div>
+        <div><dt>地点</dt><dd id="dialogVenue"></dd></div>
+        <div><dt>区域</dt><dd id="dialogArea"></dd></div>
+      </dl>
+      <p class="dialog-copy" id="dialogCopy"></p>
+      <button type="button" class="primary-button favorite-button" id="dialogFavorite" aria-pressed="false"></button>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>

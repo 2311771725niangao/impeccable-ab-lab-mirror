@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pulseboard 杭州文化活动发现页" />
+    <title>Pulseboard · 城市活动雷达</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#events">跳到活动列表</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Pulseboard 首页">pulse<span>board</span></a>
+      <p class="header-note">杭州 · 文化现场</p>
+      <button class="saved-link" id="savedFilter" type="button" aria-pressed="false">
+        <span aria-hidden="true">♥</span> 已收藏 <b id="savedCount">0</b>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">本城正在发生</p>
+          <h1 id="page-title">把周末留给<br /><em>新鲜的现场。</em></h1>
+          <p class="intro-text">从展厅、旧仓到湖边声场，收集适合此刻出门的文化活动。</p>
+        </div>
+        <div class="signal" aria-label="24 个活动正在追踪">
+          <span class="signal-orbit orbit-one"></span><span class="signal-orbit orbit-two"></span>
+          <strong id="heroCount">24</strong><span>个活动</span>
+        </div>
+      </section>
+
+      <section class="filter-panel" aria-label="活动筛选">
+        <div class="filter-heading">
+          <p>缩小范围</p>
+          <button id="clearFilters" class="clear-button" type="button" hidden>清除筛选</button>
+        </div>
+        <div class="filter-controls">
+          <div class="filter-group" role="group" aria-labelledby="period-label">
+            <span id="period-label" class="filter-label">日期</span>
+            <div class="segmented" role="radiogroup" aria-label="日期">
+              <button class="filter-chip is-active" type="button" data-period="全部" role="radio" aria-checked="true">全部</button>
+              <button class="filter-chip" type="button" data-period="本周末" role="radio" aria-checked="false">本周末</button>
+              <button class="filter-chip" type="button" data-period="本周" role="radio" aria-checked="false">本周</button>
+              <button class="filter-chip" type="button" data-period="下周" role="radio" aria-checked="false">下周</button>
+              <button class="filter-chip" type="button" data-period="本月" role="radio" aria-checked="false">本月</button>
+            </div>
+          </div>
+          <label class="select-wrap">
+            <span class="filter-label">类型</span>
+            <select id="typeFilter" aria-label="按类型筛选">
+              <option value="全部">全部类型</option>
+              <option value="展览">展览</option>
+              <option value="演出">演出</option>
+              <option value="工作坊">工作坊</option>
+              <option value="放映">放映</option>
+              <option value="讲座">讲座</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="filter-label">区域</span>
+            <select id="areaFilter" aria-label="按区域筛选">
+              <option value="全部">全部区域</option>
+              <option value="上城">上城</option>
+              <option value="拱墅">拱墅</option>
+              <option value="西湖">西湖</option>
+              <option value="滨江">滨江</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section id="events" class="results" aria-labelledby="results-title" tabindex="-1">
+        <div class="results-head">
+          <h2 id="results-title"><span id="resultsCount">24</span> 个活动</h2>
+          <p id="resultsSummary" aria-live="polite">所有时间 · 所有类型 · 所有区域</p>
+        </div>
+        <div id="eventList" class="event-list" aria-live="polite" aria-busy="false"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span aria-hidden="true">◎</span>
+          <h2>这一格暂时没有活动</h2>
+          <p>换一个时间、类型或区域试试看。</p>
+          <button id="emptyClear" type="button">清除筛选</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="eventDialog" aria-labelledby="dialogTitle">
+      <article class="dialog-content">
+        <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="关闭详情" type="submit">×</button></form>
+        <p id="dialogType" class="dialog-kicker"></p>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogDescription" class="dialog-description"></p>
+        <dl class="detail-list">
+          <div><dt>时间</dt><dd id="dialogDate"></dd></div>
+          <div><dt>地点</dt><dd id="dialogVenue"></dd></div>
+          <div><dt>区域</dt><dd id="dialogArea"></dd></div>
+        </dl>
+        <button id="dialogFavorite" class="dialog-favorite" type="button" aria-pressed="false"></button>
+      </article>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
